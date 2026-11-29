@@ -104,4 +104,14 @@ public class TableController {
         }
     }
 
+    @PutMapping("/{id}")
+    @Operation(summary = "Update a table by ID", description = "Update table availability or details")
+    public ResponseEntity<Table> update(
+            @PathVariable("id") Integer tableId,
+            @RequestBody Table table) {
+        return tableService.update(tableId, table)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
 }

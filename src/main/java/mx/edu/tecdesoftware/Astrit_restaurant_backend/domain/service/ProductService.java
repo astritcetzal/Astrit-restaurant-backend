@@ -42,4 +42,10 @@ public class ProductService {
             return false;
         }
     }
+    public Optional<Product> update(Integer productId, Product product) {
+        return getProduct(productId).map(existing -> {
+            product.setProductId(productId);
+            return productRepository.save(product);
+        });
+    }
 }
