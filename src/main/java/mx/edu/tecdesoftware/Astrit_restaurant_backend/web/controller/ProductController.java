@@ -132,4 +132,16 @@ public class ProductController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Update an existing product", description = "Update a product by its ID")
+    public ResponseEntity<Product> update(
+            @PathVariable("id") Integer productId,
+            @RequestBody Product product) {
+        return productService.update(productId, product)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+
 }

@@ -27,4 +27,10 @@ public class TableService {
             return false;
         }
     }
+    public Optional<Table> update(Integer tableId, Table table) {
+        return getTable(tableId).map(existing -> {
+            table.setTableId(tableId);
+            return tableRepository.save(table);
+        });
+    }
 }

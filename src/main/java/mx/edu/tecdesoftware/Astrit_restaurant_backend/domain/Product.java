@@ -5,6 +5,8 @@ public class Product {
     private String name;
     private Integer categoryId;
     private double price;
+    private String imageUrl;
+    private Boolean available;
     private Category category;
 
     public Integer getProductId() {
@@ -37,6 +39,22 @@ public class Product {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public Boolean getAvailable() {
+        return available;
+    }
+
+    public void setAvailable(Boolean available) {
+        this.available = available;
     }
 
     public Category getCategory() {
