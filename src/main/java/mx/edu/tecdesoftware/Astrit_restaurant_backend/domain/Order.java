@@ -1,10 +1,13 @@
 package mx.edu.tecdesoftware.Astrit_restaurant_backend.domain;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
+
 import java.util.List;
 
 public class Order {
 
     private Integer orderId;
+    @JsonAlias("idCliente")
     private Integer clientId;
     private Integer tableId;
     private Character paymentMethod;

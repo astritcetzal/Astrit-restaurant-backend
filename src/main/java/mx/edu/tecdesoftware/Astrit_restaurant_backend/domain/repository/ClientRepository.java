@@ -12,5 +12,7 @@ public interface ClientRepository {
     Client save(Client client);
     void delete(int clientId);
     Optional<Client> getClientByName(String name);
+    Optional<Client> getClientByFirebaseUid(String firebaseUid);
+    Optional<Client> getClientByEmail(String email);
     long countClients();
 }

@@ -111,6 +111,7 @@ class OrderServiceTest {
         detail.setQuantity(1);
 
         Order request = new Order();
+        request.setClientId(2);
         request.setDetails(List.of(detail));
 
         OrderValidationException ex = assertThrows(OrderValidationException.class, () -> orderService.save(request));
@@ -128,6 +129,7 @@ class OrderServiceTest {
         detail.setQuantity(1);
 
         Order request = new Order();
+        request.setClientId(2);
         request.setDetails(List.of(detail));
 
         OrderValidationException ex = assertThrows(OrderValidationException.class, () -> orderService.save(request));

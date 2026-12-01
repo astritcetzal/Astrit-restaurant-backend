@@ -7,6 +7,8 @@ import java.util.List;
 public class Client {
     private Integer clientId;
     private String name;
+    private String email;
+    private String firebaseUid;
     private Role role;
     @JsonIgnore
     private List<Order> order;
@@ -50,5 +52,21 @@ public class Client {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getFirebaseUid() {
+        return firebaseUid;
+    }
+
+    public void setFirebaseUid(String firebaseUid) {
+        this.firebaseUid = firebaseUid;
     }
 }
