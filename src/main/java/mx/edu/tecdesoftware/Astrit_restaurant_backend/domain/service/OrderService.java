@@ -89,7 +89,10 @@ public class OrderService {
     }
 
     private void validateOrderHasDetails(Order order) {
-        if (order == null || order.getDetails() == null || order.getDetails().isEmpty()) {
+        if (order == null || order.getClientId() == null) {
+            throw new OrderValidationException("El pedido debe incluir un idCliente válido.");
+        }
+        if (order.getDetails() == null || order.getDetails().isEmpty()) {
             throw new OrderValidationException("El pedido debe contener al menos un platillo.");
         }
     }

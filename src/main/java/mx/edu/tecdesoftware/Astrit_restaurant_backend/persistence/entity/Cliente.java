@@ -12,6 +12,11 @@ public class Cliente {
     @Column(name="id_cliente")
     private Integer idCliente;
     private String nombre;
+    @Column(name = "email", unique = true)
+    private String email;
+    @Column(name = "firebase_uid", unique = true)
+    private String firebaseUid;
+    @Column(name = "contrasena")
     private String contrasena;
     private String rol;
 
@@ -63,5 +68,21 @@ public class Cliente {
 
     public void setRol(String rol) {
         this.rol = rol;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getFirebaseUid() {
+        return firebaseUid;
+    }
+
+    public void setFirebaseUid(String firebaseUid) {
+        this.firebaseUid = firebaseUid;
     }
 }

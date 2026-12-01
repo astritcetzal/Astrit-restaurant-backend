@@ -14,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.List;
 
 @RestController
@@ -57,18 +58,15 @@ public class OrderController {
     )
     @ApiResponse(
             responseCode = "200",
-            description = "Client found in the data base"
-    )
-    @ApiResponse(
-            responseCode = "404",
-            description = "Client not found in data base"
+            description = "Orders retrieved successfully (empty list if client has no orders)"
     )
     @ApiResponse(
             responseCode = "500",
             description = "Internal server error"
     )
     public ResponseEntity<List<Order>> getByClient(@PathVariable @Parameter( description = "clientId", example="2", required = true) Integer clientId ){
-        return orderService.getByClient(clientId).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+        List<Order> orders = orderService.getByClient(clientId).orElse(Collections.emptyList());
+        return ResponseEntity.ok(orders);
     }
     @PostMapping("")
     @Operation(

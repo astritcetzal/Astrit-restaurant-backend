@@ -8,4 +8,6 @@ import java.util.Optional;
 
 public interface ClienteCrudRepository extends CrudRepository<Cliente, Integer> {
     Optional<Cliente> findByNombre(String nombre);
+    Optional<Cliente> findByFirebaseUid(String firebaseUid);
+    Optional<Cliente> findByEmailIgnoreCase(String email);
 }

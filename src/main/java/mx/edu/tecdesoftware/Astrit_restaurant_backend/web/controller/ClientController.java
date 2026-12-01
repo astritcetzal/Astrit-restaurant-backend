@@ -7,8 +7,8 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import mx.edu.tecdesoftware.Astrit_restaurant_backend.domain.Client;
-import mx.edu.tecdesoftware.Astrit_restaurant_backend.domain.Product;
-import mx.edu.tecdesoftware.Astrit_restaurant_backend.domain.repository.ClientRepository;
+import mx.edu.tecdesoftware.Astrit_restaurant_backend.domain.dto.ClientSyncRequest;
+import mx.edu.tecdesoftware.Astrit_restaurant_backend.domain.dto.ClientSyncResponse;
 import mx.edu.tecdesoftware.Astrit_restaurant_backend.domain.service.ClientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -95,6 +95,17 @@ public class ClientController {
         }
 
         return new ResponseEntity<>(savedClient, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/sync")
+    @Operation(
+            summary = "Sync Firebase client",
+            description = "Find an existing client by firebaseUid or email, or register a new one in PostgreSQL"
+    )
+    @ApiResponse(responseCode = "200", description = "Client synced successfully")
+    @ApiResponse(responseCode = "400", description = "Invalid sync payload")
+    public ResponseEntity<ClientSyncResponse> sync(@RequestBody ClientSyncRequest request) {
+        return ResponseEntity.ok(clientService.syncClient(request));
     }
     @DeleteMapping("/{id}")
     @Operation(summary="Delet a client by Id", description ="Delete a client if it exists")

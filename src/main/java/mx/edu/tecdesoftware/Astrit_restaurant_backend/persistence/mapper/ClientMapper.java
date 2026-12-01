@@ -15,6 +15,8 @@ public interface ClientMapper {
     @Mappings({
             @Mapping(source="idCliente", target="clientId"),
             @Mapping(source="nombre", target="name"),
+            @Mapping(source="email", target="email"),
+            @Mapping(source="firebaseUid", target="firebaseUid"),
             @Mapping(target="role", expression="java(mapRole(cliente.getRol()))"),
             @Mapping(source = "pedidos", target = "order")
     })

@@ -40,6 +40,18 @@ public class ClienteRepository implements ClientRepository {
     }
 
     @Override
+    public Optional<Client> getClientByFirebaseUid(String firebaseUid) {
+        return clienteCrudRepository.findByFirebaseUid(firebaseUid)
+                .map(clientMapper::toClient);
+    }
+
+    @Override
+    public Optional<Client> getClientByEmail(String email) {
+        return clienteCrudRepository.findByEmailIgnoreCase(email)
+                .map(clientMapper::toClient);
+    }
+
+    @Override
     public long countClients() {
         return clienteCrudRepository.count();
     }

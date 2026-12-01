@@ -1,5 +1,6 @@
 package mx.edu.tecdesoftware.Astrit_restaurant_backend.security;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,16 +33,16 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/login", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/products/**").hasAnyRole("CLIENTE", "ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/products/**").hasRole("ADMIN")
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers("/auth/login", "/error", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/clients/sync", "/clients/sync/**", "/api/v1/clients/sync").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/orders/client/**", "/api/v1/orders/client/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/orders", "/orders/", "/api/v1/orders", "/api/v1/orders/").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/orders", "/orders/").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/products", "/products/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/products/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/products/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/orders/reports/sales").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/orders", "/orders/").hasAnyRole("CLIENTE", "ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/orders/client/**").hasAnyRole("CLIENTE", "ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/orders", "/orders/").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/clients/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/tables/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
